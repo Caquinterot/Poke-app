@@ -1,32 +1,30 @@
-import { useEffect, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useMemo } from 'react';
+import { useNavigate, useSearchParams, useLocation } from 'react-router-dom';
 
 export const usePagination = () => {
-  const [searchParams] = useSearchParams();
-  const navigate = useNavigate();
+	const [searchParams] = useSearchParams();
+	const navigate = useNavigate();
+	const location = useLocation();
 
-  const [page, changePage] = useState<number>(1);
+	const page = useMemo(
+		() => Number(searchParams.get('page') || 1),
+		[searchParams],
+	);
 
-  const nextPage = () => {
-    changePage(page + 1);
-    navigate(`/?page=${page + 1}`);
-    window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
-  };
+	const goTo = (newPage: number) => {
+		const p = Math.max(1, newPage);
+		const base = location.pathname; // mantén la ruta actual (/pokedex)
+		navigate(`${base}?page=${p}`);
+		window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+	};
 
-  const previousPage = () => {
-    changePage(page - 1);
-    navigate(`/?page=${page - 1}`);
-    window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
-  };
+	const nextPage = () => goTo(page + 1);
+	const previousPage = () => goTo(page - 1);
+	const changePage = (p: number) => goTo(p);
+	const backToHome = () => {
+		navigate('/');
+		window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+	};
 
-  const backToHome = () => {
-    changePage(1);
-    navigate("/");
-  };
-
-  useEffect(() => {
-    changePage(parseInt(searchParams.get("page")!) || 1);
-  }, [searchParams]);
-
-  return { page, nextPage, previousPage, changePage, backToHome };
+	return { page, nextPage, previousPage, changePage, backToHome };
 };

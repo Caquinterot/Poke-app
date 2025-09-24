@@ -1,32 +1,102 @@
+
 .bg {
   min-height: 100vh;
+  width: 100vw;
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   align-items: center;
+  justify-content: flex-start;
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding-bottom: 2rem;
+}
 
+.info {
+  max-width: 650px;
+  width: 95%;
+  background-color: white;
+  min-height: 60vh;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 2.5rem 1rem 1.5rem 1rem;
+  position: relative;
+  overflow: visible;
+}
+
+
+
+.info img {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 1.5rem;
+  margin-bottom: 2.5rem;
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  object-fit: contain;
+  position: relative;
+  top: 0;
+  z-index: 2;
+  background: transparent;
+  transition: max-width 0.2s, margin-top 0.2s;
+}
+
+@media (max-width: 700px) {
+  .info img {
+    margin-top: 1rem;
+    max-width: 150px;
+    margin-bottom: 2rem;
+  }
+}
+
+@media (max-width: 500px) {
+  .info img {
+    margin-top: 0.5rem;
+    max-width: 100px;
+    margin-bottom: 1.5rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .info img {
+    margin-top: -80px;
+    max-width: 150px;
+    margin-bottom: 2rem;
+  }
+}
+
+@media (max-width: 500px) {
+  .info img {
+    margin-top: -40px;
+    max-width: 100px;
+    margin-bottom: 1.5rem;
+  }
+}
+
+@media (max-width: 700px) {
   .info {
-    max-width: 650px;
-    width: 95%;
-    background-color: white;
-    height: 65vh;
-    bottom: 0;
-    position: relative;
-    margin-bottom: 1rem;
-    border-radius: 8px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    max-width: 98vw;
+    padding: 2rem 0.5rem 1rem 0.5rem;
+  }
+  .info img {
+    margin-top: -120px;
+    max-width: 180px;
+  }
+}
 
-    img {
-      position: absolute;
-      margin: 0 auto;
-      margin-top: -200px;
-      width: 275px;
-      height: 275px;
-      object-fit: contain;
-    }
+@media (max-width: 500px) {
+  .info {
+    padding: 1.5rem 0.2rem 0.5rem 0.2rem;
+  }
+  .info img {
+    margin-top: -80px;
+    max-width: 120px;
   }
 }
 

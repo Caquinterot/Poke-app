@@ -3,32 +3,110 @@
   min-height: 100vh;
   background-color: #f7f7f7;
 
-  header {
-    padding: 1rem 0;
-    width: 100%;
+  /* ====== CONTENEDOR SUPERIOR (Inicio + logo + logout) ====== */
+  .logoContainer {
     display: flex;
+    justify-content: center;   /* centra el logo */
     align-items: center;
-    justify-content: center;
-    margin: 0 auto;
+    padding: 0.75rem 1rem;
+    position: relative;        /* ancla para los botones */
+  }
 
-    div {
-      width: fit-content;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 1rem;
+  /* ====== BOTÓN INICIO (izquierda) ====== */
+  .homeButton {
+    position: absolute;
+    top: 15px;
+    left: 40px;
+    background: #374151;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1rem;
+    border: none;
+    border-radius: 8px;
+    padding: 0.5rem 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    transition: background 0.2s;
+
+    &:hover {
+      background: #1f2937;
+    }
+  }
+
+  /* ====== LOGO ====== */
+  .logoContent {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 1.5rem;        /* espacio superior */
+    margin-bottom: 1rem;       /* espacio hacia filtros */
+    cursor: pointer;
+    user-select: none;
+
+    svg {
+      width: 28px;
+      height: 28px;
+      fill: #e3350d;
+      transition: transform 0.2s ease;
     }
 
     span {
       color: #212121;
       font-size: 24px;
-      line-height: 32px;
-      font-weight: 700;
+      font-weight: 800;
     }
 
-    svg {
-      width: 24px;
+    &:hover svg {
+      transform: rotate(12deg) scale(1.05);
+    }
+  }
+
+  /* ====== BOTÓN CERRAR SESIÓN (derecha) ====== */
+  .logoutButton {
+    position: absolute;
+    top: 15px;
+    right: 40px;
+    background: #374151;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1rem;
+    border: none;
+    border-radius: 8px;
+    padding: 0.5rem 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    transition: background 0.2s;
+
+    &:hover {
+      background: #1f2937;
+    }
+  }
+
+  /* ====== FILTROS + BUSCADOR ====== */
+  .searchBarContainer {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2rem;                 /* espacio entre filtro y buscador */
+    margin-bottom: 1.5rem;       /* separación con las cards */
+  }
+
+  .searchBar {
+    width: 100%;
+    max-width: 350px;
+    padding: 0.5rem 1rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+    background: #fff;
+    color: #212121;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+    transition: border 0.2s;
+
+    &:focus {
+      border: 1.5px solid #bdbdbd;
     }
   }
 }
